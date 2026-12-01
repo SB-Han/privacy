@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>개인정보 처리방침 — 추워?더워?비와?</title>
+  <title>개인정보 처리방침 — ESTJ식 날씨앱</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -32,54 +32,112 @@
       padding: 28px 32px;
       box-shadow: 0 2px 12px rgba(0,0,0,0.07);
     }
+    table {
+      width: 100%; border-collapse: collapse;
+      font-size: 14px; margin: 10px 0 14px;
+    }
+    th, td {
+      border: 1px solid #e0e6ef; padding: 8px 10px;
+      text-align: left; vertical-align: top;
+    }
+    th { background: #f0f4f9; font-weight: 700; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="box">
       <h1>개인정보 처리방침</h1>
-      <p class="meta">앱명: 추워?더워?비와? &nbsp;|&nbsp; 시행일: 2025년 5월 15일</p>
+      <p class="meta">앱명: ESTJ식 날씨앱 &nbsp;|&nbsp; 패키지: com.projectoh.chudeubi &nbsp;|&nbsp; 시행일: 2026년 11월 30일</p>
 
-      <h2>1. 수집하는 정보</h2>
-      <p>본 앱은 다음 정보를 수집합니다.</p>
+      <p>ESTJ식 날씨앱(이하 "본 앱")은 회원가입·로그인 없이 동작하며, 이름·이메일·전화번호 등 개인을 직접 식별하는 정보를 수집하지 않습니다. 본 방침은 본 앱이 어떤 데이터를 어디로 전송하고 어떻게 다루는지 설명합니다.</p>
+
+      <h2>1. 수집·전송하는 데이터</h2>
+      <table>
+        <tr>
+          <th>데이터</th>
+          <th>이용 목적</th>
+          <th>전송 대상</th>
+        </tr>
+        <tr>
+          <td><strong>위치 정보</strong><br />(위도·경도)</td>
+          <td>현재 위치의 날씨·미세먼지 조회, 지역명 표시</td>
+          <td>Open-Meteo(날씨·대기질 API), Google(기기 내장 역지오코딩 서비스)</td>
+        </tr>
+        <tr>
+          <td><strong>관측 지점 번호</strong></td>
+          <td>어제·저번주·작년 기온 비교 데이터 조회</td>
+          <td>기상청 공공데이터포털<br />(좌표는 기기에서 가장 가까운 관측 지점 번호로 변환되어 전송되며, 좌표 자체는 전송되지 않습니다)</td>
+        </tr>
+        <tr>
+          <td><strong>광고 식별자</strong><br />(Android 광고 ID, App Set ID)</td>
+          <td>광고 게재·측정, 광고 사기 방지</td>
+          <td>Google AdMob 및 그 광고 파트너</td>
+        </tr>
+        <tr>
+          <td><strong>IP 주소</strong></td>
+          <td>광고 게재(대략적 위치 추정에 사용될 수 있음), 통신</td>
+          <td>Google AdMob, 위 API 제공자</td>
+        </tr>
+        <tr>
+          <td><strong>앱 상호작용 정보</strong><br />(앱 실행, 광고 노출·탭 등)</td>
+          <td>광고 게재·측정, 분석</td>
+          <td>Google AdMob</td>
+        </tr>
+        <tr>
+          <td><strong>진단 정보</strong><br />(오류 기록, 앱 실행 시간 등)</td>
+          <td>광고 SDK 안정성 진단</td>
+          <td>Google AdMob</td>
+        </tr>
+      </table>
+
+      <h2>2. 위치 정보 상세</h2>
       <ul>
-        <li><strong>위치 정보</strong>: 현재 위치 기반 날씨를 제공하기 위해 기기의 GPS 위치를 수집합니다. 위치 정보는 날씨 데이터 조회에만 사용되며 서버에 저장되지 않습니다.</li>
-        <li><strong>광고 식별자</strong>: Google AdMob을 통한 광고 제공을 위해 기기 광고 식별자가 사용될 수 있습니다.</li>
+        <li><strong>선택 사항입니다.</strong> 위치 권한을 허용하지 않아도 앱을 사용할 수 있으며, 이 경우 서울이 기본 지역으로 표시되고 전국 시·군·구를 직접 선택할 수 있습니다.</li>
+        <li><strong>앱을 사용하는 동안에만</strong> 위치를 확인합니다. 백그라운드 위치 권한(ACCESS_BACKGROUND_LOCATION)은 사용하지 않습니다.</li>
+        <li>날씨를 조회하기 위해 위도·경도가 Open-Meteo 서버로, 지역명을 표시하기 위해 기기에 내장된 Google 역지오코딩 서비스로 전송됩니다. 본 앱 개발자는 별도의 서버를 운영하지 않으며, 위치 정보를 개발자의 서버에 저장하지 않습니다.</li>
+        <li>홈 화면 위젯과 일일 알림을 갱신하기 위해 <strong>마지막으로 조회한 좌표와 지역명, 최근 날씨 정보를 기기 내부 저장소에만</strong> 보관합니다. 이 데이터는 외부로 전송되지 않으며, 앱을 삭제하면 함께 삭제됩니다.</li>
+        <li>위치 권한은 기기 설정에서 언제든지 철회할 수 있습니다.</li>
       </ul>
 
-      <h2>2. 수집하지 않는 정보</h2>
-      <p>본 앱은 다음 정보를 수집하거나 저장하지 않습니다.</p>
+      <h2>3. 수집하지 않는 정보</h2>
       <ul>
-        <li>이름, 이메일, 전화번호 등 개인 식별 정보</li>
-        <li>위치 정보 이력</li>
-        <li>앱 사용 내역</li>
+        <li>이름, 이메일, 전화번호, 생년월일 등 개인 식별 정보</li>
+        <li>연락처, 사진, 파일, 문자메시지, 통화 기록, 캘린더</li>
+        <li>결제·금융 정보 (본 앱은 어떠한 결제도 받지 않습니다)</li>
+        <li>건강·운동 정보, 기기에 설치된 다른 앱 목록</li>
       </ul>
 
-      <h2>3. 제3자 서비스</h2>
-      <p>본 앱은 다음 제3자 서비스를 사용합니다.</p>
+      <h2>4. 제3자 서비스</h2>
+      <p>본 앱은 다음 제3자 서비스를 사용하며, 각 서비스의 데이터 처리는 해당 서비스의 개인정보처리방침을 따릅니다.</p>
       <ul>
-        <li><strong>Open-Meteo</strong>: 날씨 예보 데이터 제공 (<a href="https://open-meteo.com/en/terms" target="_blank">이용약관</a>)</li>
-        <li><strong>기상청 공공데이터포털</strong>: 역대 기상 비교 데이터 제공</li>
-        <li><strong>Google AdMob</strong>: 광고 제공 (<a href="https://policies.google.com/privacy" target="_blank">Google 개인정보처리방침</a>)</li>
+        <li><strong>Open-Meteo</strong> — 날씨 예보 및 대기질 데이터 제공 (<a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener">이용약관</a>)</li>
+        <li><strong>기상청 공공데이터포털</strong> — 과거 기상 관측(ASOS) 비교 데이터 제공</li>
+        <li><strong>Google AdMob</strong> — 광고 게재 (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보처리방침</a>)</li>
+        <li><strong>Google Play 서비스</strong> — 앱 내 업데이트 안내, 역지오코딩</li>
+        <li><strong>Expo (EAS Update)</strong> — 앱 업데이트 파일 배포 (<a href="https://expo.dev/privacy" target="_blank" rel="noopener">Expo 개인정보처리방침</a>)</li>
       </ul>
-
-      <h2>4. 위치 정보 사용</h2>
-      <p>위치 정보는 앱 실행 중에만 수집되며, 날씨 데이터 조회 후 즉시 파기됩니다. 위치 정보는 외부 서버에 전송되거나 제3자와 공유되지 않습니다. 위치 권한은 기기 설정에서 언제든지 철회할 수 있습니다.</p>
 
       <h2>5. 광고</h2>
-      <p>본 앱은 Google AdMob을 통해 광고를 제공합니다. AdMob은 광고 맞춤화를 위해 기기 정보를 수집할 수 있습니다. 광고 개인화는 기기 설정에서 제한할 수 있습니다.</p>
+      <p>본 앱은 Google AdMob을 통해 배너 광고를 게재하며, 맞춤 광고가 기본으로 적용됩니다. AdMob은 광고 게재·측정·사기 방지를 위해 광고 식별자, IP 주소, 앱 상호작용 정보, 진단 정보를 수집하고 광고 파트너와 공유할 수 있습니다.</p>
+      <p>맞춤 광고를 원하지 않는 경우 <strong>기기 설정 → Google → 광고</strong>에서 광고 ID를 재설정하거나 삭제하여 광고 개인화를 제한할 수 있습니다.</p>
 
-      <h2>6. 아동 개인정보 보호</h2>
-      <p>본 앱은 만 14세 미만 아동으로부터 고의로 개인정보를 수집하지 않습니다.</p>
-
-      <h2>7. 방침 변경</h2>
-      <p>개인정보 처리방침이 변경될 경우, 이 페이지를 통해 공지합니다. 변경 사항은 이 페이지에 게시된 시점부터 효력이 발생합니다.</p>
-
-      <h2>8. 문의</h2>
-      <p>개인정보 처리방침에 관한 문의사항은 아래로 연락해 주세요.</p>
+      <h2>6. 데이터 보안 및 보관</h2>
       <ul>
-        <li>이메일: <a href="mailto:math.life.physics.window@gmail.com">math.life.physics.window@gmail.com</a></li>
+        <li>본 앱이 외부로 전송하는 모든 통신은 <strong>HTTPS/TLS로 암호화</strong>됩니다.</li>
+        <li>개발자는 사용자 데이터를 저장하는 서버를 운영하지 않으므로, 개발자가 보관하는 사용자 데이터는 없습니다.</li>
+        <li>기기 내부에 저장되는 데이터(마지막 좌표·지역명·최근 날씨·알림 설정)는 <strong>앱을 삭제하면 함께 삭제</strong>됩니다. 앱 정보 → 저장공간 → 데이터 삭제로도 즉시 삭제할 수 있습니다.</li>
+        <li>제3자 서비스가 보관하는 데이터의 삭제는 각 서비스의 정책에 따릅니다.</li>
       </ul>
+
+      <h2>7. 아동 개인정보 보호</h2>
+      <p>본 앱은 아동을 주 대상으로 하지 않으며, 만 14세 미만 아동으로부터 고의로 개인정보를 수집하지 않습니다.</p>
+
+      <h2>8. 방침 변경</h2>
+      <p>개인정보 처리방침이 변경될 경우 이 페이지를 통해 공지합니다. 변경 사항은 이 페이지에 게시된 시점부터 효력이 발생합니다.</p>
+
+      <h2>9. 문의</h2>
+      <p>개인정보 처리방침에 관한 문의사항은 아래로 연락해 주세요.</p>
+      <p>이메일: <a href="mailto:math.life.physics.window@gmail.com">math.life.physics.window@gmail.com</a></p>
     </div>
   </div>
 </body>
